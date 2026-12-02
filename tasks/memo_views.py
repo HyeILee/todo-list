@@ -8,16 +8,23 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
 from .models import StickyNote
+from .forms import AccessibleFormMixin
 
 
-class MemoForm(forms.ModelForm):
+class MemoForm(AccessibleFormMixin, forms.ModelForm):
+    content = forms.CharField(max_length=3000, label="기억할 내용", widget=forms.Textarea(attrs={
+        "rows": 6, "data-note-editor": "true", "data-max-length": "3000",
+        "placeholder": "잊지 않고 기억할 내용을 적어 주세요.",
+    }))
     version = forms.DateTimeField(required=False, widget=forms.HiddenInput)
 
     class Meta:
         model = StickyNote
         fields = ["content", "color"]
         labels = {"content": "기억할 내용", "color": "포스트잇 색"}
-        widgets = {"content": forms.Textarea(attrs={"rows": 6, "maxlength": 3000, "placeholder": "잊지 않고 기억할 내용을 적어 주세요."})}
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["content"].widget.attrs.pop("maxlength", None)
 
 
 @login_required

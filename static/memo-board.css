@@ -103,7 +103,6 @@
   font-size: 16px;
   letter-spacing: -.015em;
 }
-.memo-content::first-line { font-weight: 600; }
 .sticky-note footer {
   display: flex;
   justify-content: space-between;
@@ -191,3 +190,24 @@
 .memo-tabs span { font-size: 12px; font-variant-numeric: tabular-nums; }
 .memo-menu-items button { display: block; width: 100%; border: 0; padding: 10px 14px; border-radius: 6px; background: transparent; color: #694858; font: inherit; font-size: 14px; letter-spacing: 0; white-space: nowrap; text-align: left; cursor: pointer; }
 .memo-menu-items button:hover { background: #f5e9ee; }
+
+/* The shared note editor keeps the same controls as daily records. */
+.memo-compose .note-field .field-heading, .memo-editor .note-field .field-heading {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.memo-compose .note-field .field-heading > label, .memo-editor .note-field .field-heading > label {
+  flex-basis: 100%;
+}
+.memo-compose .note-tools, .memo-editor .note-tools { flex-wrap: wrap; gap: 6px; }
+.memo-compose .note-tools select, .memo-editor .note-tools select {
+  width: auto;
+  max-width: 100px;
+  min-height: 36px;
+  padding: 5px 8px;
+  font-size: 13px;
+}
+.memo-compose .note-tools button, .memo-editor .note-tools button { min-width: 36px; min-height: 36px; }
+.memo-compose .note-field textarea, .memo-editor .note-field textarea { margin-bottom: 0; }
+.memo-content { font-weight: 400; }

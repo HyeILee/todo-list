@@ -120,3 +120,25 @@ class MemoTests(TransactionTestCase):
         objects, _ = validate_data_backup(output.getvalue())
         restore_validated_data(objects)
         self.assertFalse(StickyNote.objects.get(pk=note.pk).is_archived)
+
+    def test_shared_editor_and_safe_styling_in_board_archive_and_delete(self):
+        page = self.client.get(reverse("memo_board"))
+        self.assertContains(page, 'data-note-editor="true"')
+        self.assertContains(page, 'data-max-length="3000"')
+        content = "**굵게** [u]밑줄[/u] [color=rose]색[/color] [size=large]크게[/size]\n<script>alert(1)</script>"
+        self.client.post(reverse("memo_board"), {"content": content, "color": "rose"})
+        note = StickyNote.objects.get()
+        for url in [reverse("memo_board"), reverse("memo_delete", args=[note.pk])]:
+            page = self.client.get(url)
+            self.assertContains(page, "<strong>굵게</strong>")
+            self.assertContains(page, 'class="note-underline"')
+            self.assertContains(page, 'class="note-color-rose"')
+            self.assertContains(page, 'class="note-size-large"')
+            self.assertContains(page, "&lt;script&gt;")
+            self.assertNotContains(page, "<script>alert")
+        edit = self.client.get(reverse("memo_edit", args=[note.pk]))
+        self.assertContains(edit, 'data-note-editor="true"')
+        self.assertContains(edit, "**굵게**")
+        note.is_archived = True
+        note.save()
+        self.assertContains(self.client.get(reverse("memo_board") + "?view=archive"), "<strong>굵게</strong>")

@@ -1,6 +1,6 @@
-{% extends 'base.html' %}{% load static %}
+{% extends 'base.html' %}{% load static record_text %}
 {% block title %}메모장 · PERSONAL DAY LOG{% endblock %}
-{% block extra_styles %}<link rel="stylesheet" href="{% static 'memo-board.css' %}?v=4">{% endblock %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'memo-board.css' %}?v=5">{% endblock %}
 {% block content %}
 <section class="memo-page">
   <header class="section-top memo-heading">
@@ -15,7 +15,7 @@
     <div class="memo-notes">
       {% for note in notes %}
       <article class="sticky-note sticky-{{ note.color }}">
-        <div class="memo-content">{{ note.content }}</div>
+        <div class="memo-content">{{ note.content|bold_note }}</div>
         <footer>
           <time datetime="{{ note.updated_at|date:'c' }}" title="{{ note.updated_at|date:'Y.m.d' }}">{{ note.updated_at|date:'m.d' }}</time>
           <details class="memo-menu">
@@ -33,8 +33,7 @@
       <header class="memo-compose-heading"><h2 id="new-memo-title">새 메모</h2><button type="button" class="memo-close" data-memo-close hidden aria-label="작성 창 닫기">×</button></header>
       <form method="post" action="{% url 'memo_board' %}">
         {% csrf_token %}{{ form.non_field_errors }}
-        <label for="{{ form.content.id_for_label }}">{{ form.content.label }}</label>
-        {{ form.content }}{{ form.content.errors }}
+        {% include 'note_field.html' with field=form.content display_location="메모장" %}
         <label for="{{ form.color.id_for_label }}">{{ form.color.label }}</label>
         {{ form.color }}{{ form.color.errors }}
         <div class="memo-compose-actions"><button class="button primary" type="submit">보드에 붙이기</button></div>
