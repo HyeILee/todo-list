@@ -7,7 +7,7 @@ from django.utils.safestring import mark_safe
 register = template.Library()
 STYLES = {
     "**": ("bold", "strong", ""), "[u]": ("u", "span", "note-underline"),
-    **{f"[color={name}]": ("color", "span", f"note-color-{name}") for name in ("default", "blue", "green", "rose")},
+    **{f"[color={name}]": ("color", "span", f"note-color-{name}") for name in ("default", "gray", "blue", "green", "rose")},
     **{f"[size={name}]": ("size", "span", f"note-size-{name}") for name in ("small", "normal", "large")},
 }
 TOKEN = re.compile(r"\*\*|\[\/?(?:u|color|size)(?:=[a-z]+)?\]")

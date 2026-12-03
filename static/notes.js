@@ -1,6 +1,6 @@
 (() => {
   const STYLE_MARKERS = new Set([
-    "[u]", "[color=default]", "[color=blue]", "[color=green]", "[color=rose]",
+    "[u]", "[color=default]", "[color=gray]", "[color=blue]", "[color=green]", "[color=rose]",
     "[size=small]", "[size=normal]", "[size=large]"
   ]);
 
@@ -11,9 +11,9 @@
     const open = kind === "u" ? "[u]" : `[${kind}=${choice}]`;
     if (!STYLE_MARKERS.has(open)) return {error: "서식을 확인해 주세요."};
     const close = `[/${kind}]`, selected = value.slice(start, end);
-    const opening = kind === "u" ? /^\[u\]/ : new RegExp(`^\\[${kind}=(?:${kind === "color" ? "default|blue|green|rose" : "small|normal|large"})\\]`);
+    const opening = kind === "u" ? /^\[u\]/ : new RegExp(`^\\[${kind}=(?:${kind === "color" ? "default|gray|blue|green|rose" : "small|normal|large"})\\]`);
     let from = start, to = end, content = selected;
-    const before = value.slice(0, start).match(kind === "u" ? /\[u\]$/ : new RegExp(`\\[${kind}=(?:${kind === "color" ? "default|blue|green|rose" : "small|normal|large"})\\]$`));
+    const before = value.slice(0, start).match(kind === "u" ? /\[u\]$/ : new RegExp(`\\[${kind}=(?:${kind === "color" ? "default|gray|blue|green|rose" : "small|normal|large"})\\]$`));
     if (before && value.slice(end, end + close.length) === close) {
       from -= before[0].length;
       to += close.length;
@@ -92,7 +92,7 @@
         return select;
       };
       const size = makeSelect("글자 크기", [["small", "작게 (13)"], ["normal", "기본 (16)"], ["large", "크게 (20)"]], "Aa");
-      const color = makeSelect("글자 색상", [["default", "검정 (기본)"], ["blue", "파랑"], ["green", "초록"], ["rose", "자주"]], "색");
+      const color = makeSelect("글자 색상", [["default", "검정 (기본)"], ["gray", "회색"], ["blue", "파랑"], ["green", "초록"], ["rose", "자주"]], "색");
       const feedback = document.createElement("small");
       feedback.className = "note-feedback";
       feedback.setAttribute("role", "status");

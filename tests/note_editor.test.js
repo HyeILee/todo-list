@@ -97,3 +97,13 @@ test("toolbar applies size, color and keyboard underline to submitted text and d
   assert.equal(field.following[0].hidden,true);
   assert.equal(drafts,3);
 });
+
+test("gray can be applied and replaced by another color", () => {
+  const {formatSelection} = setup();
+  const gray = formatSelection("메모", 0, 2, "color", "gray", 3000);
+  assert.equal(gray.value, "[color=gray]메모[/color]");
+  const blue = formatSelection(gray.value, gray.start, gray.end, "color", "blue", 3000);
+  assert.equal(blue.value, "[color=blue]메모[/color]");
+  const inner = formatSelection(gray.value, 12, 14, "color", "rose", 3000);
+  assert.equal(inner.value, "[color=rose]메모[/color]");
+});

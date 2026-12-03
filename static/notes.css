@@ -7,3 +7,5 @@
 @media(max-width:620px){.note-tools{order:3;flex-basis:100%;margin-bottom:5px}}
 
 .photo-name{min-width:0;overflow:hidden;text-overflow:ellipsis}.photo-card-actions{display:flex;justify-content:flex-end;margin:0;padding:0 6px 6px}.photo-delete-button{min-width:58px;min-height:36px;padding:5px 10px;border:1px solid #ded6d3;border-radius:5px;background:#fff;color:#9b4538;font-size:12px;cursor:pointer}.photo-delete-button:hover{background:#fff3ef}.photo-delete-button:focus-visible{outline:3px solid #4c9471;outline-offset:2px}.photo-delete-button:disabled{opacity:.55;cursor:wait}.photo-delete-status:empty{display:none}@media(max-width:760px){.photo-delete-button{min-height:44px}}
+
+.note-color-gray{color:#737373}
