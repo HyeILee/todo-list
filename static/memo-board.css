@@ -211,3 +211,34 @@
 .memo-compose .note-tools button, .memo-editor .note-tools button { min-width: 36px; min-height: 36px; }
 .memo-compose .note-field textarea, .memo-editor .note-field textarea { margin-bottom: 0; }
 .memo-content { font-weight: 400; }
+
+.visual-note [hidden] { display: none !important; }
+.memo-visual-surface {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 220px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 14px 16px;
+  border: 1px solid #d9c7cf;
+  border-radius: 9px;
+  background: #fffdfa;
+  color: #51434a;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: -.015em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.memo-visual-surface:focus { outline: 2px solid #936075; outline-offset: 2px; }
+.memo-visual-surface font[size="2"] { font-size: 13px; }
+.memo-visual-surface font[size="3"] { font-size: 16px; }
+.memo-visual-surface font[size="5"] { font-size: 20px; }
+.memo-visual-surface p, .memo-visual-surface div { margin: 0; }
+.visual-note .field-heading { flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.visual-note .field-heading > label { flex-basis: 100%; }
+.visual-note .note-tools { flex-wrap: wrap; gap: 6px; }
+.visual-note > small { display: block; margin-top: 8px; }
+.visual-note .note-feedback:empty, .visual-note .form-errors:empty { display: none; }
+.memo-compose .visual-note .note-tools select, .memo-editor .visual-note .note-tools select { width: auto; max-width: 130px; padding: 5px 8px; min-height: 38px; font-size: 13px; }
+.memo-compose .visual-note .note-tools button, .memo-editor .visual-note .note-tools button { min-height: 38px; min-width: 38px; }

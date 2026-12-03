@@ -1,0 +1,17 @@
+{% load record_text %}
+<div class="field visual-note" data-visual-note>
+  <div class="field-heading">
+    <label id="{{ field.id_for_label }}_label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    <div class="note-tools" data-visual-tools role="group" aria-label="글씨 꾸미기" hidden>
+      <button type="button" data-command="bold" aria-label="굵게" title="굵게 · Ctrl+B"><strong>B</strong></button>
+      <button type="button" data-command="underline" aria-label="밑줄" title="밑줄 · Ctrl+U"><u>U</u></button>
+      <select data-visual-size aria-label="글자 크기"><option value="">Aa</option><option value="small">작게 (13)</option><option value="normal">기본 (16)</option><option value="large">크게 (20)</option></select>
+      <select data-visual-color aria-label="글자 색상"><option value="">색</option><option value="default">검정 (기본)</option><option value="gray">회색</option><option value="blue">파랑</option><option value="green">초록</option><option value="rose">자주</option></select>
+    </div>
+  </div>
+  {{ field }}
+  <div class="memo-visual-surface" data-note-surface hidden>{{ field.value|default_if_none:""|bold_note }}</div>
+  <small id="{{ field.id_for_label }}_hint" class="hint" data-visual-hint hidden>글자를 선택한 뒤 꾸미면 여기에 바로 보여요.</small>
+  <small class="note-feedback" data-visual-feedback role="status" aria-live="polite"></small>
+  <small class="form-errors" id="{{ field.id_for_label }}_errors" aria-live="polite">{% for error in field.errors %}<span class="form-error">{{ error }}</span>{% endfor %}</small>
+</div>

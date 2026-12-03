@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static record_text %}
 {% block title %}메모장 · PERSONAL DAY LOG{% endblock %}
-{% block extra_styles %}<link rel="stylesheet" href="{% static 'memo-board.css' %}?v=5">{% endblock %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'memo-board.css' %}?v=6">{% endblock %}
 {% block content %}
 <section class="memo-page">
   <header class="section-top memo-heading">
@@ -33,7 +33,7 @@
       <header class="memo-compose-heading"><h2 id="new-memo-title">새 메모</h2><button type="button" class="memo-close" data-memo-close hidden aria-label="작성 창 닫기">×</button></header>
       <form method="post" action="{% url 'memo_board' %}">
         {% csrf_token %}{{ form.non_field_errors }}
-        {% include 'note_field.html' with field=form.content display_location="메모장" %}
+        {% include 'memo_note_field.html' with field=form.content %}
         <label for="{{ form.color.id_for_label }}">{{ form.color.label }}</label>
         {{ form.color }}{{ form.color.errors }}
         <div class="memo-compose-actions"><button class="button primary" type="submit">보드에 붙이기</button></div>
@@ -42,4 +42,4 @@
   </details>
 </section>
 {% endblock %}
-{% block extra_scripts %}<script src="{% static 'memo-board.js' %}?v=1" defer></script>{% endblock %}
+{% block extra_scripts %}<script src="{% static 'memo-visual.js' %}?v=1" defer></script><script src="{% static 'memo-board.js' %}?v=2" defer></script>{% endblock %}

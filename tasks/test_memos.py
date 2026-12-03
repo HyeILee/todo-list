@@ -123,7 +123,7 @@ class MemoTests(TransactionTestCase):
 
     def test_shared_editor_and_safe_styling_in_board_archive_and_delete(self):
         page = self.client.get(reverse("memo_board"))
-        self.assertContains(page, 'data-note-editor="true"')
+        self.assertContains(page, 'data-visual-note')
         self.assertContains(page, 'data-max-length="3000"')
         content = "**굵게** [u]밑줄[/u] [color=rose]색[/color] [size=large]크게[/size]\n<script>alert(1)</script>"
         self.client.post(reverse("memo_board"), {"content": content, "color": "rose"})
@@ -137,7 +137,7 @@ class MemoTests(TransactionTestCase):
             self.assertContains(page, "&lt;script&gt;")
             self.assertNotContains(page, "<script>alert")
         edit = self.client.get(reverse("memo_edit", args=[note.pk]))
-        self.assertContains(edit, 'data-note-editor="true"')
+        self.assertContains(edit, 'data-visual-note')
         self.assertContains(edit, "**굵게**")
         note.is_archived = True
         note.save()

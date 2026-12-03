@@ -13,7 +13,7 @@ from .forms import AccessibleFormMixin
 
 class MemoForm(AccessibleFormMixin, forms.ModelForm):
     content = forms.CharField(max_length=3000, label="기억할 내용", widget=forms.Textarea(attrs={
-        "rows": 6, "data-note-editor": "true", "data-max-length": "3000",
+        "rows": 6, "data-max-length": "3000",
         "placeholder": "잊지 않고 기억할 내용을 적어 주세요.",
     }))
     version = forms.DateTimeField(required=False, widget=forms.HiddenInput)

@@ -16,7 +16,7 @@
     link.addEventListener('click', event => {
       event.preventDefault();
       dialog.showModal();
-      compose.querySelector('textarea').focus();
+      compose.querySelector('[contenteditable="true"], textarea:not([hidden])').focus();
     });
   });
   if (compose.hasAttribute('data-has-errors')) dialog.showModal();
